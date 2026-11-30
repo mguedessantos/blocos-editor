@@ -32,6 +32,7 @@ const BlocosEditor = props => (
         backpackVisible={false}
         basePath={process.env.ROOT}
         onVmInit={setupBridge}
+        onClickAbout={() => window.open('/licencas', '_blank', 'noopener')}
         {...props}
     />
 );
