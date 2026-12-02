@@ -137,6 +137,9 @@ class Blocks extends React.Component {
     }
     componentDidMount () {
         this.ScratchBlocks = VMScratchBlocks(this.props.vm, this.props.useCatBlocks);
+        // lista de blocos mais larga na mesma proporção do zoom maior (250px foi pensado para o zoom 0.675)
+        this.ScratchBlocks.VerticalFlyout.prototype.DEFAULT_WIDTH = 400; // largura da lista: os blocos mais longos não cortam no zoom 0.9
+        this.ScratchBlocks.Toolbox.prototype.width = 60 + this.ScratchBlocks.VerticalFlyout.prototype.DEFAULT_WIDTH; // categorias (60) + lista
         this.ScratchBlocks.prompt = this.handlePromptStart;
         this.ScratchBlocks.statusButtonCallback = this.handleConnectionModalStart;
         this.ScratchBlocks.recordSoundCallback = this.handleOpenSoundRecorder;
