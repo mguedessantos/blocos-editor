@@ -9,7 +9,14 @@ window.__BLOCOS__ = true;
 
 // a área de blocos encolhe para o editor caber na janela (sem as larguras mínimas do editor original)
 const fitStyle = document.createElement('style');
-fitStyle.textContent = '[class*="gui_editor-wrapper"]{flex-basis:0!important;flex-shrink:1!important;min-width:0!important}';
+fitStyle.textContent = '[class*="gui_editor-wrapper"]{flex-basis:0!important;flex-shrink:1!important;min-width:0!important}' +
+    // letras maiores para crianças (os blocos já têm um bom tamanho; o resto do editor era 10-12px)
+    '.scratchCategoryMenuItemLabel{font-size:0.72rem!important}' +
+    '[class*="gui_tab_"]{font-size:1rem!important}' +
+    '[class*="menu-bar_menu-bar-item"],[class*="menu-bar_menu-bar"] span{font-size:0.95rem!important}' +
+    '[class*="sprite-info_sprite-info"],[class*="sprite-info_sprite-info"] input{font-size:0.95rem!important}' +
+    '[class*="sprite-selector-item_sprite-name"]{font-size:0.7rem!important}' +
+    '[class*="stage-selector_header-title"],[class*="stage-selector_label"],[class*="stage-selector_count"]{font-size:0.9rem!important}';
 document.head.appendChild(fitStyle);
 
 import React from 'react';
