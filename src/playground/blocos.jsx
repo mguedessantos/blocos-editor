@@ -26,6 +26,19 @@ import ErrorBoundaryHOC from '../lib/error-boundary-hoc.jsx';
 import GUI from '../containers/gui.jsx';
 import {setupBridge} from '../lib/blocos-bridge';
 import render from './app-target';
+import LazyScratchBlocks from '../lib/tw-lazy-scratch-blocks';
+
+// vírgula decimal (teclado numérico brasileiro): nos campos de número vira ponto; nos de texto (diga) continua vírgula
+document.addEventListener('keydown', e => {
+    if (e.key !== ',' || !LazyScratchBlocks.isLoaded()) return;
+    const owner = LazyScratchBlocks.get().WidgetDiv.owner_;
+    if (!owner || !(owner instanceof LazyScratchBlocks.get().FieldNumber)) return;
+    const el = e.target;
+    if (!(el instanceof HTMLInputElement)) return;
+    e.preventDefault();
+    el.setRangeText('.', el.selectionStart, el.selectionEnd, 'end');
+    el.dispatchEvent(new Event('input', {bubbles: true}));
+}, true);
 
 const BlocosEditor = props => (
     <GUI
